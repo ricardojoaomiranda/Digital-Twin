@@ -38,6 +38,41 @@ body {
   backdrop-filter: blur(12px);
 }
 
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cv-page {
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .cv-sheet {
+    max-width: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .cv-section h2,
+  .cv-keep-with-next {
+    break-after: avoid;
+  }
+
+  .cv-avoid-break {
+    break-inside: avoid;
+  }
+}
+
 .hero-grid {
   background-image:
     linear-gradient(rgb(56 189 248 / 0.09) 1px, transparent 1px),

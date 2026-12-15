@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DigitalTwinChat } from "./components/digital-twin-chat";
 import { profile, type SkillGroup } from "./content/profile";
 
@@ -85,6 +86,12 @@ export default function Home() {
             >
               LinkedIn Profile
             </a>
+            <Link
+              href="/cv"
+              className="rounded-full border border-white/30 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-cyan-300 hover:text-cyan-200"
+            >
+              Download CV
+            </Link>
           </div>
         </section>
 
@@ -267,6 +274,12 @@ export default function Home() {
             >
               {profile.linkedinLabel}
             </a>
+            <Link
+              href="/cv"
+              className="inline-flex rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:border-cyan-300 hover:text-cyan-200"
+            >
+              Download CV
+            </Link>
           </div>
         </section>
       </main>
