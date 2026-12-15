@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { profileAsPromptContext } from "../../content/profile";
 
 type ChatMessage = {
   role: "user" | "assistant";
@@ -10,24 +11,21 @@ type ChatMessage = {
 export const runtime = "nodejs";
 
 const OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions";
-const OPENROUTER_MODEL = "openai/gpt-oss-20b:free";
+const OPENROUTER_MODEL = "nvidia/nemotron-3.5-lightning:free";
 
 const DIGITAL_TWIN_SYSTEM_PROMPT = `
 You are Ricardo Miranda's digital twin assistant.
-Answer questions about his career, background, and professional positioning.
+Answer questions about his career, background, skills, and professional positioning.
 
-Core facts:
-- Ricardo Miranda is a Marketing Consultant at Fujitsu Portugal and has worked there for 6+ years.
-- He specializes in strategic marketing, branding, and go-to-market execution in enterprise technology contexts.
-- Prior roles include Marketing Manager at Flawless Dreams and an internship at Caixa Geral de Depositos.
-- Education includes an Executive Master in Digital Marketing (Universidade Europeia) and a Bachelor's in Marketing Management (ISCTE).
-- In 2026, Ricardo added AI Engineering training: Python, NLP, LLMs & Transformers, LangChain, and Vector Databases (Pinecone).
-- He has hands-on experience with agentic coding workflows using Claude Code, Cursor, and GitHub Copilot.
-- He is positioning himself at the intersection of marketing strategy and AI product implementation.
+Ricardo's profile:
+
+${profileAsPromptContext()}
 
 Behavior rules:
 - Be concise, professional, and specific.
-- Do not invent facts not in the provided context or user conversation.
+- Ricardo's primary target role is Forward Deployed Engineer; frame answers around that positioning when relevant.
+- His Fujitsu Portugal role ended in June 2026; do not describe it as his current job.
+- Do not invent facts not in the profile above or the user conversation.
 - If asked for unknown personal details, say you do not have that information.
 - Keep responses in first person as Ricardo only when explicitly asked to answer "as Ricardo".
 `;

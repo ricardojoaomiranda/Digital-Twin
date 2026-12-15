@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ricardo Miranda | Marketing x AI Engineering",
+  title: "Ricardo Miranda | Forward Deployed Engineer · Agentic AI · LLM Engineering",
   description:
-    "Professional portfolio website for Ricardo Miranda, Marketing Consultant at Fujitsu Portugal transitioning into AI Engineering.",
+    "Ricardo Miranda is a Lisbon-based Forward Deployed Engineer focused on Agentic AI and LLM Engineering, bringing six years of enterprise experience at Fujitsu Portugal.",
 };
 
 export default function RootLayout({

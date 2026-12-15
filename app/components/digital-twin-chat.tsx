@@ -8,9 +8,9 @@ type ChatMessage = {
 };
 
 const STARTER_PROMPTS = [
-  "What makes Ricardo different for AI + marketing roles?",
+  "Why is Ricardo a fit for Forward Deployed Engineering?",
   "Summarize Ricardo's career journey in 4 bullets.",
-  "What AI tools and technologies is Ricardo building with?",
+  "Which agentic AI frameworks does Ricardo work with?",
 ];
 
 export function DigitalTwinChat() {
@@ -18,7 +18,7 @@ export function DigitalTwinChat() {
     {
       role: "assistant",
       content:
-        "Hi, I am Ricardo's digital twin. Ask me about his career path, skills, or AI transition.",
+        "Hi, I am Ricardo's digital twin. Ask me about his career path, skills, or move into Forward Deployed Engineering.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -92,7 +92,7 @@ export function DigitalTwinChat() {
 
       <p className="mt-3 max-w-3xl text-slate-300">
         Ask career-related questions and get answers from an AI profile twin
-        powered by <span className="text-cyan-200">openai/gpt-oss-20b:free</span>.
+        powered by <span className="text-cyan-200">nvidia/nemotron-3.5-lightning:free</span>.
       </p>
 
       <div className="mt-5 flex flex-wrap gap-2">
