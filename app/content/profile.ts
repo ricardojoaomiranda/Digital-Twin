@@ -8,6 +8,7 @@ export type Role = {
   title: string;
   period: string;
   highlights: string[];
+  includeInCv: boolean;
 };
 
 export const profile = {
@@ -113,6 +114,7 @@ export const profile = {
       company: "Fujitsu Portugal",
       title: "Marketing Consultant",
       period: "September 2019 – June 2026",
+      includeInCv: true,
       highlights: [
         "Contributed to brand strategy, digital marketing and go-to-market initiatives within a global technology organisation.",
         "Supported digital projects, technology-focused campaigns and business communication initiatives.",
@@ -125,6 +127,7 @@ export const profile = {
       company: "Flawless Dreams",
       title: "Marketing Manager",
       period: "February 2016 – February 2019",
+      includeInCv: false,
       highlights: [
         "Managed marketing initiatives, brand communication and digital campaigns.",
         "Coordinated marketing activities and supported business development objectives.",
@@ -134,6 +137,7 @@ export const profile = {
       company: "Caixa Geral de Depósitos",
       title: "Intern",
       period: "February 2015 – October 2015",
+      includeInCv: false,
       highlights: [
         "Supported activities within a banking and financial services environment.",
       ],
@@ -194,6 +198,8 @@ export const profile = {
     { name: "Spanish", level: "Full Professional Proficiency" },
   ],
 };
+
+export type Profile = typeof profile;
 
 function bulletList(items: string[]): string {
   return items.map((item) => `- ${item}`).join("\n");
